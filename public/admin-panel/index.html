@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART EARNING Z • Web Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">SMART EARNING Z</h1>
+          <p id="headerSubtitle" class="brand-subtitle">Web Admin Control Panel</p>
+        </div>
+      </div>
+
+      <div id="headerActions" class="header-actions hidden">
+        <span id="syncPill" class="status-pill status-warn">⏳ Connecting...</span>
+        <button id="btnHeaderRefresh" type="button" class="btn btn-soft-green">↻ Sync</button>
+        <button id="btnSignOut" type="button" class="btn btn-soft-rose">Sign Out</button>
+      </div>
+    </header>
+    <div class="accent-strip" aria-hidden="true">
+      <span class="strip-violet"></span>
+      <span class="strip-blue"></span>
+      <span class="strip-emerald"></span>
+      <span class="strip-amber"></span>
+    </div>
+
+    <main class="main-container">
+      <!-- Auth Gate Card -->
+      <section id="authSection" class="card card-blue auth-card">
+        <span class="pill-tag">ADMIN WEB LOGIN</span>
+        <h2 id="authHeading" class="section-heading">অ্যাডমিন প্যানেলে লগইন করুন</h2>
+        <p id="authSubheading" class="muted-text">
+          আপনার অ্যাডমিন Email (<code>arafatvhai64@gmail.com</code>) ও Password দিয়ে লগইন করুন।
+        </p>
+
+        <div class="mode-tabs" role="tablist">
+          <button id="tabSignIn" type="button" class="btn btn-primary active-tab">Sign In</button>
+          <button id="tabSignUp" type="button" class="btn btn-muted">Create Account</button>
+        </div>
+
+        <form id="authForm" class="stack-form" novalidate>
+          <div id="nameGroup" class="field-group hidden">
+            <label for="authName">FULL NAME</label>
+            <input id="authName" type="text" maxlength="80" placeholder="আপনার নাম লিখুন" autocomplete="name" />
+          </div>
+
+          <div class="field-group">
+            <label for="authEmail">EMAIL ADDRESS</label>
+            <input id="authEmail" type="email" maxlength="254" placeholder="arafatvhai64@gmail.com" autocomplete="email" required />
+          </div>
+
+          <div class="field-group">
+            <label for="authPassword">PASSWORD</label>
+            <div class="password-row">
+              <input id="authPassword" type="password" maxlength="128" placeholder="••••••••" autocomplete="current-password" required />
+              <button id="btnTogglePassword" type="button" class="btn btn-muted btn-compact">SHOW</button>
+            </div>
+          </div>
+
+          <div id="authErrorBox" class="alert alert-rose hidden" role="alert"></div>
+
+          <button id="btnAuthSubmit" type="submit" class="btn btn-primary btn-full">Sign In</button>
+          <button id="btnForgotPassword" type="button" class="btn btn-muted btn-full">Forgot Password?</button>
+        </form>
+      </section>
+
+      <!-- Non-Admin or Unverified Banner -->
+      <section id="verifyGateSection" class="card card-amber hidden">
+        <span class="pill-tag pill-amber">VERIFICATION / ACCESS CHECK</span>
+        <h2 id="verifyTitle" class="section-heading">Email ভেরিফিকেশন প্রয়োজন</h2>
+        <p id="verifyMessage" class="muted-text"></p>
+        <div class="row-actions">
+          <button id="btnSendVerifyEmail" type="button" class="btn btn-amber">📧 Verify Email পাঠান</button>
+          <button id="btnRefreshVerify" type="button" class="btn btn-primary">↻ Refresh Status</button>
+          <button id="btnVerifySignOut" type="button" class="btn btn-soft-rose">Sign Out</button>
+        </div>
+      </section>
+
+      <!-- Admin Dashboard -->
+      <section id="dashboardSection" class="dashboard-grid hidden">
+        <div id="globalDiagBanner" class="alert alert-rose full-span hidden" role="alert"></div>
+
+        <!-- Card 1: Live App & Workspace Switches -->
+        <article class="card card-blue">
+          <div class="card-head">
+            <h2 class="card-kicker kicker-blue">LIVE APP &amp; WORKSPACE SWITCHES</h2>
+            <span id="controlLastUpdated" class="mono-meta">—</span>
+          </div>
+
+          <div class="switches-list">
+            <label class="switch-row" for="swAppEnabled">
+              <div>
+                <div class="switch-title">Full App Status</div>
+                <div class="switch-sub">বন্ধ করলে সব ইউজারের অ্যাপ লক হবে</div>
+              </div>
+              <input id="swAppEnabled" type="checkbox" class="toggle-input" />
+            </label>
+
+            <label class="switch-row" for="swAllWorksEnabled">
+              <div>
+                <div class="switch-title">All Works Master</div>
+                <div class="switch-sub">একসাথে সব কাজ অন/অফ</div>
+              </div>
+              <input id="swAllWorksEnabled" type="checkbox" class="toggle-input" />
+            </label>
+
+            <label class="switch-row" for="swWorkFb">
+              <div>
+                <div class="switch-title">1. Work Facebook</div>
+                <div class="switch-sub">FB Suite চালু/বন্ধ</div>
+              </div>
+              <input id="swWorkFb" type="checkbox" class="toggle-input" />
+            </label>
+
+            <label class="switch-row" for="swWorkMeta">
+              <div>
+                <div class="switch-title">2. Work Meta</div>
+                <div class="switch-sub">Hotmail &amp; Meta কাজ চালু/বন্ধ</div>
+              </div>
+              <input id="swWorkMeta" type="checkbox" class="toggle-input" />
+            </label>
+
+            <label class="switch-row" for="swWorkIg">
+              <div>
+                <div class="switch-title">3. Meta To Ig</div>
+                <div class="switch-sub">Instagram Auto চালু/বন্ধ</div>
+              </div>
+              <input id="swWorkIg" type="checkbox" class="toggle-input" />
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label for="etAppOffTitle">App Off Title (Max 120)</label>
+            <input id="etAppOffTitle" type="text" maxlength="120" placeholder="APP TEMPORARILY OFF" />
+          </div>
+
+          <div class="field-group">
+            <label for="etAppOffMsg">App Off Message (Max 500)</label>
+            <textarea id="etAppOffMsg" rows="2" maxlength="500"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="etWorkOffMsg">Work Off Message (Max 500)</label>
+            <textarea id="etWorkOffMsg" rows="2" maxlength="500"></textarea>
+          </div>
+
+          <p id="controlSyncMsg" class="mono-status"></p>
+
+          <button id="btnSaveControls" type="button" class="btn btn-emerald btn-full">💾 SAVE &amp; SYNC CONTROLS</button>
+          <div class="row-actions mt-8">
+            <button id="btnEnableAll" type="button" class="btn btn-primary">✅ Enable All</button>
+            <button id="btnLockApp" type="button" class="btn btn-danger">🛑 Lock App</button>
+          </div>
+        </article>
+
+        <!-- Card 2: 24h META & IG Device Approval -->
+        <article id="approvalCard" class="card card-emerald">
+          <div class="card-head">
+            <h2 class="card-kicker kicker-emerald">🔐 META &amp; IG 24H ACCESS</h2>
+            <span id="approvalsCountBadge" class="badge badge-green">0 Active / 0</span>
+          </div>
+          <p class="muted-text small-text">
+            ইউজার নাম, Device ID ও Auto Mail লিমিট দিয়ে ২৪ ঘণ্টার পারমিশন দিন (Manual/Hotmail/IG আনলিমিটেড)।
+          </p>
+
+          <div class="field-group">
+            <label for="etApproveUserName">User Name (ইউজারের নাম)</label>
+            <input id="etApproveUserName" type="text" maxlength="80" placeholder="e.g. Arafat / Rahim" />
+          </div>
+
+          <div class="field-group">
+            <label for="etApproveDeviceId">Device ID (ইউজারের Device ID)</label>
+            <input id="etApproveDeviceId" type="text" maxlength="64" class="mono-input" placeholder="SEZ-XXXX-XXXX-XXXX" />
+          </div>
+
+          <div class="two-col">
+            <div class="field-group">
+              <label for="etApproveAutoMailLimit">Auto Mail Limit (Only)</label>
+              <input id="etApproveAutoMailLimit" type="number" min="0" max="100000" value="100" class="mono-input" />
+            </div>
+            <div class="field-group">
+              <label for="etApproveHours">Duration (Hours)</label>
+              <input id="etApproveHours" type="number" min="1" max="720" value="24" class="mono-input" />
+            </div>
+          </div>
+
+          <div class="row-actions mt-10">
+            <button id="btnApproveDevice" type="button" class="btn btn-emerald">✅ APPROVE / RENEW</button>
+            <button id="btnDeleteExpired" type="button" class="btn btn-muted">🧹 Clean Expired</button>
+          </div>
+
+          <div class="field-group mt-12">
+            <input id="searchApprovals" type="search" placeholder="Device ID বা নাম দিয়ে খুঁজুন..." />
+          </div>
+
+          <div id="approvalsList" class="items-list"></div>
+        </article>
+
+        <!-- Card 3: Live Notice Broadcast -->
+        <article class="card card-amber">
+          <div class="card-head">
+            <h2 class="card-kicker kicker-amber">📢 LIVE NOTICE BROADCAST</h2>
+            <span id="noticeStatusBadge" class="badge badge-amber">INACTIVE</span>
+          </div>
+
+          <div class="field-group">
+            <label for="etNoticeTitle">Notice Title (Max 150)</label>
+            <input id="etNoticeTitle" type="text" maxlength="150" placeholder="Notice শিরোনাম লিখুন" />
+          </div>
+
+          <div class="field-group">
+            <label for="etNoticeBody">Notice Body (Max 1000)</label>
+            <textarea id="etNoticeBody" rows="3" maxlength="1000" placeholder="সব ইউজারকে দেখানোর মেসেজ লিখুন"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="etNoticeLink">Link (Optional https://...)</label>
+            <input id="etNoticeLink" type="url" maxlength="500" placeholder="https://t.me/Smart_Earning_Z" />
+          </div>
+
+          <div class="row-actions mt-12">
+            <button id="btnSendNotice" type="button" class="btn btn-amber">🚀 Send Notice</button>
+            <button id="btnClearNotice" type="button" class="btn btn-muted">🧹 Clear Notice</button>
+          </div>
+        </article>
+
+        <!-- Card 4: Signed-in Users -->
+        <article class="card card-emerald">
+          <div class="card-head">
+            <h2 class="card-kicker kicker-emerald">👥 SIGNED-IN USERS</h2>
+            <span id="usersCountBadge" class="badge badge-green">0 Users</span>
+          </div>
+
+          <div class="field-group">
+            <input id="searchUsers" type="search" placeholder="Email, নাম বা Device ID দিয়ে খুঁজুন..." />
+          </div>
+
+          <div id="usersList" class="items-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

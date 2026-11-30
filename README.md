@@ -1,1 +1,1 @@
-# ARAFAT
+# Smart-earning-z

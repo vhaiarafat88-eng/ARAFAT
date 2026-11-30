@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "840735031462",
+    "firebase_url": "https://smart-earning-z-default-rtdb.firebaseio.com",
+    "project_id": "smart-earning-z",
+    "storage_bucket": "smart-earning-z.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:840735031462:android:8207b414d4959b04f73467",
+        "android_client_info": {
+          "package_name": "com.my.apk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDH6GOYfKVnaaqJvEDHBBB8ORnc8YerHkE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
